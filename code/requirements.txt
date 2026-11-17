@@ -1,0 +1,5 @@
+# Versions used for the recorded outputs (EXPECTED_OUTPUT.txt). verify.py needs the standard library only.
+numpy==2.2.6
+matplotlib==3.10.3
+sympy==1.14.0
+pillow==11.2.1

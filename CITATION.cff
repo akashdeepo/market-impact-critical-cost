@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The critical transaction cost in market impact games: a proof for convex decay kernels, and counterexamples"
+authors:
+  - family-names: Deep
+    given-names: Akash
+  - family-names: Rachev
+    given-names: Svetlozar T.
+type: article
+status: preprint
+repository-code: "https://github.com/akashdeepo/market-impact-critical-cost"

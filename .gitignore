@@ -1,0 +1,16 @@
+# LaTeX build output
+build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz
+# Lean build output
+lean/.lake/
+# PDF figures written by code/make_figures.py for the manuscript, which is not stored here
+paper/
+# Python
+__pycache__/
+code/*_preview.png

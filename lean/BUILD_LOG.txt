@@ -1,0 +1,566 @@
+Clean build of the Lean project ProjAlphaLean
+Started:  2026-11-16 04:59:58 UTC
+Host OS:  MINGW64_NT-10.0-26200 3.6.4-b9f03e96.x86_64
+
+$ lean --version
+Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+$ lake --version
+Lake version 5.0.0-src+b35cb10 (Lean version 4.36.0-rc2)
+$ cat lean-toolchain
+leanprover/lean4:v4.36.0-rc2
+
+$ mathlib entry of lake-manifest.json
+   "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+   "name": "mathlib",
+   "inputRev": "v4.36.0-rc2",
+  {"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+   "name": "plausible",
+   "inputRev": "main",
+
+$ cat ProjAlphaLean.lean   (the target modules)
+import ProjAlphaLean.Counterexamples
+import ProjAlphaLean.InventoryTheta
+import ProjAlphaLean.LemmaK
+import ProjAlphaLean.LemmaZ
+import ProjAlphaLean.LemmaPhi
+import ProjAlphaLean.MainTheorem
+import ProjAlphaLean.Theorem25
+import ProjAlphaLean.Theorem22
+import ProjAlphaLean.ExactThreshold
+import ProjAlphaLean.SchiedZhang
+import ProjAlphaLean.LuoSchied
+
+$ grep -n -w -E 'sorry|admit|axiom|unsafe|native_decide' ProjAlphaLean/*.lean   (no output = none)
+(end of source scan)
+
+$ rm -rf .lake/build   (removes all build output of this project, so every module is recompiled)
+$ lake exe cache get   (Mathlib prebuilt files for the pinned commit)
+✔ [58/60] Built Cache.Upload:c.o (1.8s)
+✔ [59/60] Built Cache.Main:c.o (1.3s)
+✔ [60/60] Built cache:exe (5.4s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Decompressed 8537 already-cached file(s)
+Completed successfully in 236086 ms!
+
+$ lake build
+⚠ [18178/18202] Built ProjAlphaLean.LemmaK (31s)
+warning: ProjAlphaLean\LemmaK.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/LemmaK.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/LemmaK.lean:218:0: 'ProjAlpha.Problem01.lemmaK' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18179/18202] Ran ProjAlphaLean.LemmaK:irArts
+warning: ProjAlphaLean\LemmaK.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18180/18202] Built ProjAlphaLean.LemmaZ (32s)
+warning: ProjAlphaLean\LemmaZ.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/LemmaZ.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/LemmaZ.lean:156:0: 'ProjAlpha.Problem01.lemmaZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18181/18202] Ran ProjAlphaLean.LemmaZ:irArts
+warning: ProjAlphaLean\LemmaZ.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18182/18202] Built ProjAlphaLean.Counterexamples (37s)
+warning: ProjAlphaLean\Counterexamples.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/Counterexamples.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/Counterexamples.lean:201:0: 'ProjAlpha.Problem01.counterexample_w_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/Counterexamples.lean:202:0: 'ProjAlpha.Problem01.counterexample_v_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/Counterexamples.lean:203:0: 'ProjAlpha.Problem01.rebound_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/Counterexamples.lean:204:0: 'ProjAlpha.Problem01.inventory_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18183/18202] Ran ProjAlphaLean.Counterexamples:irArts
+warning: ProjAlphaLean\Counterexamples.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18184/18202] Built ProjAlphaLean.LemmaPhi (24s)
+warning: ProjAlphaLean\LemmaPhi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/LemmaPhi.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/LemmaPhi.lean:62:0: 'ProjAlpha.Problem01.lemmaPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18185/18202] Ran ProjAlphaLean.LemmaPhi:irArts
+warning: ProjAlphaLean\LemmaPhi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18186/18202] Built ProjAlphaLean.InventoryTheta (34s)
+warning: ProjAlphaLean\InventoryTheta.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/InventoryTheta.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:39:2: `have e1 : x 1 * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 1 / 2 + 2 * θ := by linear_combination (3 / 2 + 2 * θ) * h1 - h0`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:39:2: `have e1 : x 1 * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 1 / 2 + 2 * θ := by linear_combination (3 / 2 + 2 * θ) * h1 - h0`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:39:2: `have e1 : x 1 * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 1 / 2 + 2 * θ := by linear_combination (3 / 2 + 2 * θ) * h1 - h0`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:39:2: `have e1 : x 1 * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 1 / 2 + 2 * θ := by linear_combination (3 / 2 + 2 * θ) * h1 - h0`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:41:2: `have es : (x 0 + x 1) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 3 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * h0 + (1 + 2 * θ) * h1`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:41:2: `have es : (x 0 + x 1) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 3 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * h0 + (1 + 2 * θ) * h1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:41:2: `have es : (x 0 + x 1) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 3 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * h0 + (1 + 2 * θ) * h1`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:41:2: `have es : (x 0 + x 1) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 3 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * h0 + (1 + 2 * θ) * h1`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:43:2: `have f1 : y 1 * (1 / 2 + 2 * θ) = 1 := by linear_combination k1`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:43:2: `have f1 : y 1 * (1 / 2 + 2 * θ) = 1 := by linear_combination k1`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:43:2: `have f1 : y 1 * (1 / 2 + 2 * θ) = 1 := by linear_combination k1`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:43:2: `have f1 : y 1 * (1 / 2 + 2 * θ) = 1 := by linear_combination k1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:44:2: `have fs : (y 0 + y 1) * (1 / 2 + 2 * θ) ^ 2 = 1 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * k0 + (2 * θ) * k1`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:44:2: `have fs : (y 0 + y 1) * (1 / 2 + 2 * θ) ^ 2 = 1 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * k0 + (2 * θ) * k1`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:44:2: `have fs : (y 0 + y 1) * (1 / 2 + 2 * θ) ^ 2 = 1 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * k0 + (2 * θ) * k1`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:44:2: `have fs : (y 0 + y 1) * (1 / 2 + 2 * θ) ^ 2 = 1 / 2 + 4 * θ := by
+  linear_combination (1 / 2 + 2 * θ) * k0 + (2 * θ) * k1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:46:2: `have hA : 0 < (3 / 2 + 2 * θ) ^ 2 - 1 / 2 := by nlinarith`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:46:2: `have hA : 0 < (3 / 2 + 2 * θ) ^ 2 - 1 / 2 := by nlinarith`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:46:2: `have hA : 0 < (3 / 2 + 2 * θ) ^ 2 - 1 / 2 := by nlinarith`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:46:2: `have hA : 0 < (3 / 2 + 2 * θ) ^ 2 - 1 / 2 := by nlinarith`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:47:2: `have hB : 0 < 3 / 2 + 4 * θ := by linarith`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:47:2: `have hB : 0 < 3 / 2 + 4 * θ := by linarith`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:47:2: `have hB : 0 < 3 / 2 + 4 * θ := by linarith`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:47:2: `have hB : 0 < 3 / 2 + 4 * θ := by linarith`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:48:2: `have hC : 0 < 1 / 2 + 2 * θ := by linarith`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:48:2: `have hC : 0 < 1 / 2 + 2 * θ := by linarith`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:48:2: `have hC : 0 < 1 / 2 + 2 * θ := by linarith`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:48:2: `have hC : 0 < 1 / 2 + 2 * θ := by linarith`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:49:2: `have hD : 0 < 1 / 2 + 4 * θ := by linarith`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:49:2: `have hD : 0 < 1 / 2 + 4 * θ := by linarith`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:49:2: `have hD : 0 < 1 / 2 + 4 * θ := by linarith`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:49:2: `have hD : 0 < 1 / 2 + 4 * θ := by linarith`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:59:2: `have ev : x 1 / (x 0 + x 1) = (1 / 2 + 2 * θ) / (3 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsx hB.ne']
+  have h : (x 1 * (3 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (x 0 + x 1)) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 0 := by
+    linear_combination (3 / 2 + 4 * θ) * e1 - (1 / 2 + 2 * θ) * es
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h hA.ne'`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:59:2: `have ev : x 1 / (x 0 + x 1) = (1 / 2 + 2 * θ) / (3 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsx hB.ne']
+  have h : (x 1 * (3 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (x 0 + x 1)) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 0 := by
+    linear_combination (3 / 2 + 4 * θ) * e1 - (1 / 2 + 2 * θ) * es
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h hA.ne'`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:59:2: `have ev : x 1 / (x 0 + x 1) = (1 / 2 + 2 * θ) / (3 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsx hB.ne']
+  have h : (x 1 * (3 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (x 0 + x 1)) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 0 := by
+    linear_combination (3 / 2 + 4 * θ) * e1 - (1 / 2 + 2 * θ) * es
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h hA.ne'`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:59:2: `have ev : x 1 / (x 0 + x 1) = (1 / 2 + 2 * θ) / (3 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsx hB.ne']
+  have h : (x 1 * (3 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (x 0 + x 1)) * ((3 / 2 + 2 * θ) ^ 2 - 1 / 2) = 0 := by
+    linear_combination (3 / 2 + 4 * θ) * e1 - (1 / 2 + 2 * θ) * es
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h hA.ne'`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:66:2: `have ew : y 1 / (y 0 + y 1) = (1 / 2 + 2 * θ) / (1 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsy hD.ne']
+  have h : (y 1 * (1 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (y 0 + y 1)) * (1 / 2 + 2 * θ) ^ 2 = 0 := by
+    linear_combination (1 / 2 + 4 * θ) * (1 / 2 + 2 * θ) * f1 - (1 / 2 + 2 * θ) * fs
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h (pow_pos hC 2).ne'`
+uses `h1`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:66:2: `have ew : y 1 / (y 0 + y 1) = (1 / 2 + 2 * θ) / (1 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsy hD.ne']
+  have h : (y 1 * (1 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (y 0 + y 1)) * (1 / 2 + 2 * θ) ^ 2 = 0 := by
+    linear_combination (1 / 2 + 4 * θ) * (1 / 2 + 2 * θ) * f1 - (1 / 2 + 2 * θ) * fs
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h (pow_pos hC 2).ne'`
+uses `h0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:66:2: `have ew : y 1 / (y 0 + y 1) = (1 / 2 + 2 * θ) / (1 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsy hD.ne']
+  have h : (y 1 * (1 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (y 0 + y 1)) * (1 / 2 + 2 * θ) ^ 2 = 0 := by
+    linear_combination (1 / 2 + 4 * θ) * (1 / 2 + 2 * θ) * f1 - (1 / 2 + 2 * θ) * fs
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h (pow_pos hC 2).ne'`
+uses `k0`, which was modified by the flexible tactic `simp` on line 35!
+warning: ProjAlphaLean/InventoryTheta.lean:35:2: `simp [gameMatrix, gridTwo, hyperbolic, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    at h0 h1 k0 k1` is a flexible tactic modifying `k1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: ProjAlphaLean/InventoryTheta.lean:35:2: Try this:
+  [apply] simp only [Fin.isValue, Fin.sum_univ_two, one_div] at h0 h1 k0 k1
+info: ProjAlphaLean/InventoryTheta.lean:66:2: `have ew : y 1 / (y 0 + y 1) = (1 / 2 + 2 * θ) / (1 / 2 + 4 * θ) :=
+  by
+  rw [div_eq_div_iff hsy hD.ne']
+  have h : (y 1 * (1 / 2 + 4 * θ) - (1 / 2 + 2 * θ) * (y 0 + y 1)) * (1 / 2 + 2 * θ) ^ 2 = 0 := by
+    linear_combination (1 / 2 + 4 * θ) * (1 / 2 + 2 * θ) * f1 - (1 / 2 + 2 * θ) * fs
+  rcases mul_eq_zero.1 h with h | h
+  · linarith
+  · exact absurd h (pow_pos hC 2).ne'`
+uses `k1`, which was modified by the flexible tactic `simp` on line 35!
+info: ProjAlphaLean/InventoryTheta.lean:106:0: 'ProjAlpha.Problem01.inventory_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/InventoryTheta.lean:107:0: 'ProjAlpha.Problem01.inventory_example_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/InventoryTheta.lean:108:0: 'ProjAlpha.Problem01.inventory_buyback_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18187/18202] Ran ProjAlphaLean.InventoryTheta:irArts
+warning: ProjAlphaLean\InventoryTheta.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18188/18202] Built ProjAlphaLean.MainTheorem (26s)
+warning: ProjAlphaLean\MainTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/MainTheorem.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/MainTheorem.lean:235:0: 'ProjAlpha.Problem01.theorem21' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18189/18202] Ran ProjAlphaLean.MainTheorem:irArts
+warning: ProjAlphaLean\MainTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18190/18202] Built ProjAlphaLean.Theorem25 (27s)
+warning: ProjAlphaLean\Theorem25.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/Theorem25.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: ProjAlphaLean/Theorem25.lean:150:36: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵.̵c̵o̵e̵_̵c̵a̵s̵t̵S̵u̵c̵c̵F̲i̲n̲.̲v̲a̲l̲_̲c̲a̲s̲t̲S̲u̲c̲c̲
+info: ProjAlphaLean/Theorem25.lean:226:0: 'ProjAlpha.Problem01.theorem25_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/Theorem25.lean:227:0: 'ProjAlpha.Problem01.theorem25' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18191/18202] Ran ProjAlphaLean.Theorem25:irArts
+warning: ProjAlphaLean\Theorem25.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18192/18202] Built ProjAlphaLean.Theorem22 (26s)
+warning: ProjAlphaLean\Theorem22.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/Theorem22.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: ProjAlphaLean/Theorem22.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: ProjAlphaLean/Theorem22.lean:230:0: 'ProjAlpha.Problem01.theorem22a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/Theorem22.lean:231:0: 'ProjAlpha.Problem01.theorem22b' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18193/18202] Ran ProjAlphaLean.Theorem22:irArts
+warning: ProjAlphaLean\Theorem22.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18194/18202] Built ProjAlphaLean.ExactThreshold (25s)
+warning: ProjAlphaLean\ExactThreshold.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/ExactThreshold.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/ExactThreshold.lean:59:0: 'ProjAlpha.Problem01.exact_threshold_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18195/18202] Ran ProjAlphaLean.ExactThreshold:irArts
+warning: ProjAlphaLean\ExactThreshold.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18196/18202] Built ProjAlphaLean.SchiedZhang (26s)
+warning: ProjAlphaLean\SchiedZhang.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/SchiedZhang.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: ProjAlphaLean/SchiedZhang.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: ProjAlphaLean/SchiedZhang.lean:106:0: 'ProjAlpha.Problem01.schied_zhang' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18197/18202] Ran ProjAlphaLean.SchiedZhang:irArts
+warning: ProjAlphaLean\SchiedZhang.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18198/18202] Built ProjAlphaLean.LuoSchied (27s)
+warning: ProjAlphaLean\LuoSchied.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ProjAlphaLean/LuoSchied.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: ProjAlphaLean/LuoSchied.lean:181:0: 'ProjAlpha.Problem01.luo_schied_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProjAlphaLean/LuoSchied.lean:182:0: 'ProjAlpha.Problem01.luo_schied_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18199/18202] Ran ProjAlphaLean.LuoSchied:irArts
+warning: ProjAlphaLean\LuoSchied.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18200/18202] Built ProjAlphaLean (22s)
+Build completed successfully (18202 jobs).
+
+exit code of lake build: 0
+Finished: 2026-11-16 05:08:19 UTC
