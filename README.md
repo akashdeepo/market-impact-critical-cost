@@ -158,6 +158,10 @@ lake build
 
 A successful build prints, for each theorem, that it depends only on `[propext, Classical.choice, Quot.sound]`.
 
+## Licence
+
+The code and the Lean files are released under the [MIT licence](LICENSE).
+
 ## Use of AI
 
 Claude Code (Anthropic) was used under the authors' direction to assist with the literature search, with developing and writing the mathematical proofs, with preparing the verification code and the Lean 4 formalisation, and with revising the exposition. ChatGPT and OpenAI Codex (OpenAI) provided additional assistance with examining the mathematical arguments, identifying corrections and possible extensions, and developing independent numerical checks. The authors critically reviewed all incorporated AI-assisted material and take full responsibility for the accuracy, originality and conclusions of the work.
