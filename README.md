@@ -58,7 +58,7 @@ Below the levels, negative components appear on grids whose first step (for **v*
 Beyond the main theorem, the paper contains:
 
 - **the exact critical level of a single grid for w** (Proposition 2.7), for example (N−1)/(N+1) of θ* on an evenly spaced grid with N steps for the kernel 1/(1+t), and an exact example showing that on other grids the set of costs with a negative component need not be an interval;
-- **a backward recursion that computes w** in of the order of N² operations, without forming a matrix (Algorithm 1);
+- **a backward recursion that computes w** in O(N²) arithmetic operations, where N is the number of steps of the trading grid, without forming a matrix (Algorithm 1);
 - **bounds and convergence rates** for the grid levels of both patterns (Corollary 2.4);
 - **strict positivity** above the levels (Theorem 2.1);
 - **the condition on positions** under which every trader's strategy is one-directional (Proposition 2.8), and the example where it fails, at the critical level and up to 3.5 times above it (Example 2.9, below).

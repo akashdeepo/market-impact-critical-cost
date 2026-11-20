@@ -417,6 +417,12 @@ def w_by_recursion(t, G, d, gamma=F(0), phi=lambda s: F(0)):
                       + sum_{j >= i+2} (G(t_j - t_{i+1}) - G(t_j - t_i) + gamma*Delta_i) * alpha_j ;
     then x_N = 1 / (d + gamma*phi(t_N) + gamma * sum_{j<N} phi(t_j) alpha_j) and x_i = alpha_i x_N.
     This takes O(N^2) arithmetic operations; no matrix is formed or factorised.
+
+    The function returns the UNNORMALISED solution x (steps 1 to 3 of Algorithm 1). It needs the
+    divisor of step 3 to be nonzero and raises ZeroDivisionError otherwise. The vector w of step 4
+    is x / sum(x), which needs in addition sum(x) != 0; normalised() raises ZeroDivisionError if
+    the sum vanishes. Under condition (4) both hold: all alpha_i >= 0 and alpha_N = 1, so the
+    divisor is at least d > 0 and sum(x) > 0. See normalisation_guard_example().
     """
     N = len(t) - 1
     alpha = [F(0)] * (N + 1)
@@ -443,6 +449,47 @@ def check_recursion_algorithm(trials, rng):
         G = rng.choice([cauchy, power_law(1), power_law(2)])
         assert w_by_recursion(t, G, d, gam, phi) == solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t))
     return trials
+
+
+def normalisation_guard_example():
+    """After Algorithm 1 in the paper: two trading dates, G = 1 identically, gamma = theta = 0.
+    Condition (4) fails (G(h_0) = 1 > d = 1/2). The divisor of step 3 is 1/2, so the unnormalised
+    system is solved: x = (-2, 2). The components sum to zero, so step 4 is impossible and w is
+    not defined."""
+    t, d = [F(0), F(1)], F(1, 2)
+    one = lambda s: F(1)
+    A = build_M(t, one, F(0), d)
+    assert A == [[F(1, 2), F(1)], [F(0), F(1, 2)]]
+    x = w_by_recursion(t, one, d)
+    assert x == solve(A, [1, 1]) == [F(-2), F(2)] and sum(x) == 0
+    try:
+        normalised(x)
+    except ZeroDivisionError:
+        return x
+    raise AssertionError("normalising a vector with zero sum must fail")
+
+
+def check_algorithm_normalisation(trials, rng):
+    """Under condition (4) the two divisors of Algorithm 1 are positive: every alpha_i >= 0, so the
+    divisor of step 3 is at least d > 0, the solution is nonnegative and its sum is positive."""
+    smallest, done = None, 0
+    while done < trials:
+        t = _random_grid(rng, rng.randint(1, 7))
+        vals = [F(rng.randint(0, 3), 4)]
+        for _ in t[1:]:
+            vals.append(vals[-1] + F(rng.randint(0, 5), rng.randint(2, 7)))
+        phi = lambda s, t=t, vals=vals: vals[t.index(s)]
+        gam, d = F(rng.randint(0, 4), 3), F(rng.randint(3, 12), 5)
+        G = rng.choice([cauchy, power_law(1), power_law(2)])
+        if any(G(t[i + 1] - t[i]) > d + gam * (vals[i + 1] - vals[i]) for i in range(len(t) - 1)):
+            continue
+        x = w_by_recursion(t, G, d, gam, phi)
+        divisor = d + gam * vals[-1] + gam * sum(vals[j] * x[j] / x[-1] for j in range(len(t) - 1))
+        assert divisor >= d > 0 and min(x) >= 0 and sum(x) > 0
+        assert normalised(x) == normalised(solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t)))
+        smallest = sum(x) if smallest is None else min(smallest, sum(x))
+        done += 1
+    return done, smallest
 
 
 def risk_aversion_table():
@@ -477,6 +524,8 @@ def nonbinding_grid_example():
         x = solve(build_M(t, G, F(0), F(1, 2) + 2 * th), [1, 1, 1])
         assert x == [8 * (836 * th**2 - 171 * th + 5) / (209 * (4 * th + 1)**3),
                      2 * (76 * th - 1) / (19 * (4 * th + 1)**2), 2 / (4 * th + 1)]
+        # the normalising sum is positive, so w = x / sum(x) is defined and has the signs of x
+        assert sum(x) == 4 * (5016 * th**2 + 890 * th + 109) / (209 * (4 * th + 1)**3) > 0
         negative = min(x) < 0
         assert negative == (th < F(1, 76) or 836 * th**2 - 171 * th + 5 < 0)
     signs = ["-" if min(solve(build_M(t, G, F(0), F(1, 2) + 2 * th), [1, 1, 1])) < 0 else "+"
@@ -507,6 +556,10 @@ def main():
     print("[Ex 2.9] every theta in a rational sample of [0, 50]: closed forms hold, buy-back exactly when theta < 7/8")
 
     print(f"[Alg 1] backward recursion equals Gaussian elimination exactly: {check_recursion_algorithm(60 if quick else 300, rng)} instances")
+    print("[Alg 1] two dates, G = 1, gamma = theta = 0: x =", [str(a) for a in normalisation_guard_example()],
+          "has zero sum, so w is undefined (condition (4) fails)")
+    done, smallest = check_algorithm_normalisation(60 if quick else 300, random.Random(20261118))  # own stream: earlier results unchanged
+    print(f"[Alg 1] under condition (4): both divisors positive in {done} instances, smallest sum of x = {smallest}")
     print("[Sec 2.6] theta_w(N, gamma) for gamma = 0 and 1:", [(r[0], str(r[1]), str(r[2])) for r in risk_aversion_table()])
     last, step, signs = nonbinding_grid_example()
     print(f"[Sec 2.6] grid {{0, 1/10, 1}}: last-step formula {last}, bound from (4) {step}; "

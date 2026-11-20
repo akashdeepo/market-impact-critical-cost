@@ -16,6 +16,8 @@ Recorded on 2026-11-17 with:
 [Ex 2.9] v = ['3/5', '2/5']  w = ['1/3', '2/3']  inventories (1, 9): xi_1 = ['5/3', '-2/3']  xi_2 = ['13/3', '14/3']  rho = 2/5
 [Ex 2.9] every theta in a rational sample of [0, 50]: closed forms hold, buy-back exactly when theta < 7/8
 [Alg 1] backward recursion equals Gaussian elimination exactly: 300 instances
+[Alg 1] two dates, G = 1, gamma = theta = 0: x = ['-2', '2'] has zero sum, so w is undefined (condition (4) fails)
+[Alg 1] under condition (4): both divisors positive in 300 instances, smallest sum of x = 1423222045574065/3205615158508729
 [Sec 2.6] theta_w(N, gamma) for gamma = 0 and 1: [(2, '1/12', '0'), (4, '3/20', '1/40'), (10, '9/44', '17/110'), (20, '19/84', '169/840')]
 [Sec 2.6] grid {0, 1/10, 1}: last-step formula 1/76, bound from (4) 9/44; negative component at theta = 0, 1/50, 1/10, 1/5: ['-', '+', '-', '+'] (not an interval)
 [phi]  non-convex phi, n=2, gamma=10, theta=1/4, grid {0,1,2}: A^{-1} 1 = ['329/666', '-34/999', '29/333']
