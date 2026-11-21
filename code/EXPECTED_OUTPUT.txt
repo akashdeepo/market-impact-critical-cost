@@ -1,10 +1,13 @@
 Expected output of the scripts in this folder
-Recorded on 2026-11-17 with:
+Recorded on 2026-11-21, when every script was rerun for release v1.0.0 (this replaces the record of
+2026-11-17). Environment: Windows AMD64, with:
   Python 3.13.3
   numpy 2.2.6
   matplotlib 3.10.3
   sympy 1.14.0
   pillow 11.2.1
+Exact rational results are the same on every machine. The double-precision residuals of
+numerical_reliability.py can differ in their last digits on another platform or library.
 
 =================== python verify.py ===================
 [Thm 2.1] convex kernels: max off-diagonal of K = 0 (<= 0), min component = 0 (>= 0)
@@ -17,7 +20,7 @@ Recorded on 2026-11-17 with:
 [Ex 2.9] every theta in a rational sample of [0, 50]: closed forms hold, buy-back exactly when theta < 7/8
 [Alg 1] backward recursion equals Gaussian elimination exactly: 300 instances
 [Alg 1] two dates, G = 1, gamma = theta = 0: x = ['-2', '2'] has zero sum, so w is undefined (condition (4) fails)
-[Alg 1] under condition (4): both divisors positive in 300 instances, smallest sum of x = 1423222045574065/3205615158508729
+[Alg 1] under condition (4): scalar divisor B and normalising sum Z positive in 300 instances, smallest Z = 1423222045574065/3205615158508729
 [Sec 2.6] theta_w(N, gamma) for gamma = 0 and 1: [(2, '1/12', '0'), (4, '3/20', '1/40'), (10, '9/44', '17/110'), (20, '19/84', '169/840')]
 [Sec 2.6] grid {0, 1/10, 1}: last-step formula 1/76, bound from (4) 9/44; negative component at theta = 0, 1/50, 1/10, 1/5: ['-', '+', '-', '+'] (not an interval)
 [phi]  non-convex phi, n=2, gamma=10, theta=1/4, grid {0,1,2}: A^{-1} 1 = ['329/666', '-34/999', '29/333']
@@ -55,37 +58,66 @@ w level on the 20-step grid of [0,1]: 19/84 = (19/21) * 1/4
 all checks passed
 
 =================== python numerical_reliability.py ===================
-Table 3 (n = 2, gamma = 0, grid of [0, 2] with N steps, theta = m * G(0)/4)
-kernel           m    N        min v        eta     cond_inf
-1/(1+t^2)        1    8   -9.300e-03    2.1e-17         24.7
-1/(1+t^2)        2   64   -1.228e-03    1.5e-17        109.4
-1/(1+t^2)        4  128   -4.297e-04    1.7e-17        130.0
-1/(1+t^2)        8  256   -1.936e-04    1.9e-17        143.8
-exp(-t^2)        1    8   -2.311e-02    4.1e-17         23.5
-exp(-t^2)        2   32   -1.313e-03    2.7e-17         53.0
-exp(-t^2)        4   64   -2.466e-04    3.1e-17         62.5
-exp(-t^2)        8  128   -9.576e-05    3.5e-17         69.0
-exp(-t^2)       16  256   -4.633e-05    5.2e-17         72.7
-exp(-t)(1+t)     1    8   -1.474e-02    3.6e-17         28.9
-exp(-t)(1+t)     2   64   -1.230e-03    1.7e-17        130.5
-exp(-t)(1+t)     4  128   -4.868e-04    1.4e-17        155.2
-exp(-t)(1+t)     8  256   -2.306e-04    2.0e-17        171.8
+environment: Python 3.13.3, NumPy 2.2.6, Windows AMD64
 
-Figure 2(a) (G = 1/(1+t), n = 2, grid of [0, 1] with N steps), at the computed levels
-N =   4  theta/theta* = 0.3407  min v =   1.13e-06  eta = 5.2e-17  cond_inf = 20.3
-N =   8  theta/theta* = 0.6587  min v =  -1.02e-06  eta = 3.6e-17  cond_inf = 31.2
-N =  16  theta/theta* = 0.8288  min v =  -6.41e-06  eta = 2.2e-17  cond_inf = 53.5
-N =  32  theta/theta* = 0.9149  min v =   4.86e-06  eta = 1.3e-17  cond_inf = 98.2
-N =  64  theta/theta* = 0.9577  min v =   7.89e-06  eta = 1.4e-17  cond_inf = 187.1
-N = 128  theta/theta* = 0.9789  min v =  -9.89e-07  eta = 1.1e-17  cond_inf = 364.6
-N = 256  theta/theta* = 0.9895  min v =   5.82e-06  eta = 9.0e-18  cond_inf = 719.6
+Table 3 (n = 2, gamma = 0, equidistant grid of [0, 2] with N steps, theta = m * G(0)/4)
+first detections, as reported in Table 3:
+  kernel           m    N        min v        eta     cond_inf
+  1/(1+t^2)        1    8   -9.300e-03    4.2e-17         24.7
+  1/(1+t^2)        2   64   -1.228e-03    2.0e-17        109.4
+  1/(1+t^2)        4  128   -4.297e-04    2.6e-17        130.0
+  1/(1+t^2)        8  256   -1.936e-04    3.5e-17        143.8
+  exp(-t^2)        1    8   -2.311e-02    4.1e-17         23.5
+  exp(-t^2)        2   32   -1.313e-03    2.7e-17         53.0
+  exp(-t^2)        4   64   -2.466e-04    3.1e-17         62.5
+  exp(-t^2)        8  128   -9.576e-05    5.5e-17         69.0
+  exp(-t^2)       16  256   -4.633e-05    5.2e-17         72.7
+  exp(-t)(1+t)     1    8   -1.474e-02    1.8e-17         28.9
+  exp(-t)(1+t)     2   64   -1.230e-03    1.7e-17        130.5
+  exp(-t)(1+t)     4  128   -4.868e-04    1.8e-17        155.2
+  exp(-t)(1+t)     8  256   -2.306e-04    2.3e-17        171.8
+Table 3 is reproduced: every first detection and every 'none' entry.
+largest values, with the set of systems they refer to (solver of the scan):
+  first detections     13 systems   largest residual 5.532e-17  at exp(-t^2), m = 8, N = 128
+                                    largest condition number 171.782  at exp(-t)(1+t), m = 8, N = 256
+                                    largest product residual x condition number 5.025e-15  at 1/(1+t^2), m = 8, N = 256
+  scan                 99 systems   largest residual 1.532e-16  at 1/(1+t^2), m = 32, N = 256
+                                    largest condition number 171.782  at exp(-t)(1+t), m = 8, N = 256
+                                    largest product residual x condition number 6.180e-15  at 1/(1+t^2), m = 32, N = 256
+  all candidates      126 systems   largest residual 1.532e-16  at 1/(1+t^2), m = 32, N = 256
+                                    largest condition number 760.546  at exp(-t)(1+t), m = 1, N = 256
+                                    largest product residual x condition number 6.180e-15  at 1/(1+t^2), m = 32, N = 256
+for comparison, LAPACK on the same 126 matrices:
+  LAPACK, all         126 systems   largest residual 1.748e-16  at 1/(1+t^2), m = 32, N = 16
+                                    largest condition number 760.546  at exp(-t)(1+t), m = 1, N = 256
+                                    largest product residual x condition number 4.966e-15  at exp(-t^2), m = 8, N = 256
+  over all 126 candidates: negative minima are at most -4.633e-05 (tolerance -1e-12);
+  minima that are not counted as negative are at least 3.004e-04
 
-largest backward residual: 5.2e-17   largest condition number: 719.6
+Figure 2(a) (G = 1/(1+t), n = 2, equidistant grid of [0, 1] with N steps)
+every system solved: 2041 scan points and 50 bisection steps for each N
+     N   solves  computed level/theta*      max eta max cond_inf
+     2     2041         0.0000 (0 sign changes)    8.2e-17         10.1
+     4     2091         0.3407 (1 sign change)    1.1e-16         35.2
+     8     2091         0.6587 (1 sign change)    7.9e-17        128.8
+    16     2091         0.8288 (1 sign change)    5.9e-17        485.6
+    32     2091         0.9149 (1 sign change)    7.9e-17       1872.3
+    64     2091         0.9577 (1 sign change)    7.9e-17       7334.5
+   128     2091         0.9789 (1 sign change)    1.2e-16      29011.7
+   256     2091         0.9895 (1 sign change)    1.7e-16     115376.8
+the computed levels are approximations from a scan and a bisection, not exact sign-change points
+  all solves        16678 systems   largest residual 1.710e-16  at N = 256, theta/theta* = 0.000000
+                                    largest condition number 115376.837  at N = 256, theta/theta* = 0.000000
+                                    largest product residual x condition number 1.973e-11  at N = 256, theta/theta* = 0.000000
+of these, the systems of the bisections, which lie within one scan step of the computed levels:
+  bisection steps     350 systems   largest residual 5.591e-17  at N = 16, theta/theta* = 0.828827
+                                    largest condition number 719.761  at N = 256, theta/theta* = 0.989250
+                                    largest product residual x condition number 7.745e-15  at N = 256, theta/theta* = 0.989473
 
-Exact rational spot checks for 1/(1+t^2), theta = G(0)/4 and 2 G(0)/4, grid of [0, 2]:
-  m = 1, N =  4: exact min v = +5.566906e-02, double precision min v = +5.566906e-02, same sign: True
-  m = 1, N =  8: exact min v = -9.299544e-03, double precision min v = -9.299544e-03, same sign: True
-  m = 2, N = 32: exact min v = +2.979428e-03, double precision min v = +2.979428e-03, same sign: True
+Exact rational spot checks for 1/(1+t^2), grid of [0, 2], (cost multiple m, N) = (1, 4), (1, 8), (2, 32):
+  m = 1, N =  4: exact min v = +5.566906e-02, double precision min v = +5.566906e-02, no negative component, same sign: True
+  m = 1, N =  8: exact min v = -9.299544e-03, double precision min v = -9.299544e-03, negative component, same sign: True
+  m = 2, N = 32: exact min v = +2.979428e-03, double precision min v = +2.979428e-03, no negative component, same sign: True
 all checks passed
 
 =================== python explore_float.py ===================

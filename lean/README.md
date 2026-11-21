@@ -1,7 +1,7 @@
 # Lean 4 formalisation
 
 Machine-checked versions of results of the paper *The critical transaction cost in market
-impact games* (problem 01). Result numbers refer to the revised manuscript of 17 November 2026.
+impact games* (problem 01). Result numbers refer to the manuscript submitted with release v1.0.0 (21 November 2026).
 Specified components of the results are formalised, under the hypotheses listed below; the
 limits of the coverage are stated at the end.
 
@@ -18,9 +18,9 @@ Install Lean through [elan](https://github.com/leanprover/elan). Then, in this f
     lake exe cache get      # downloads Mathlib's prebuilt files (a few GB, once)
     lake build
 
-`bash clean_build.sh` does the same from a clean project state (it deletes this project's build output,
-fetches Mathlib's prebuilt files, and rebuilds every module) and writes the complete log to
-`BUILD_LOG.txt`. Do not use `lake clean` for this: it also deletes Mathlib's prebuilt files, and
+`bash clean_build.sh` does the same from a clean project state (it records the hash of every source
+file, deletes this project's build output, fetches Mathlib's prebuilt files, and rebuilds every
+module) and writes the complete log to `BUILD_LOG.txt`. Do not use `lake clean` for this: it also deletes Mathlib's prebuilt files, and
 the next `lake build` then recompiles Mathlib from source, which takes hours.
 
 A correct build ends with `Build completed successfully` and prints, for each theorem in the
@@ -30,8 +30,13 @@ table below, the line
 
 These are the three standard axioms of Lean and Mathlib. If `sorryAx` appeared in such a line,
 a proof would be unfinished; it does not, and the sources contain no `sorry`, `admit` or `axiom`.
-Last build from a clean project state: 16 November 2026, 19 theorems, all with exactly these
-three axioms; the complete log is in `BUILD_LOG.txt`. "Clean" refers to the state from which
+Last build from a clean project state: 21 November 2026, 19 theorems, all with exactly these
+three axioms; the complete log is in `BUILD_LOG.txt`. The log is tied to the sources: it lists the
+SHA-256 hash of every Lean source file and of the three files that pin the toolchain and the
+dependencies (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`), computed immediately before
+the build, and these are the hashes of the same files in `MANIFEST.sha256` at the top of this
+repository. (An earlier build of 16 November 2026 covered the same Lean sources; the build was
+repeated for the release so that the log carries the hashes.) "Clean" refers to the state from which
 every module was rebuilt: the log contains style and linter warnings and no errors. The build was run on the first author's machine. It has not
 been re-run independently.
 

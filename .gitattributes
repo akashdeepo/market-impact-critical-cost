@@ -1,0 +1,5 @@
+# Text files are stored and checked out with LF line endings on every platform, so that the
+# hashes in MANIFEST.sha256 and in lean/BUILD_LOG.txt can be recomputed from a checkout.
+* text=auto eol=lf
+*.png binary
+*.gif binary

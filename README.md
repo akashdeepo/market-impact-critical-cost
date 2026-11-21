@@ -6,6 +6,8 @@
 
 This is the companion repository of the paper *The critical transaction cost in market impact games: a proof for convex decay kernels, and counterexamples*. It holds the verification code, the Lean proofs and the figures. The paper itself is not stored here; a link to the preprint will be added when it is posted.
 
+**Release v1.0.0 (21 November 2026)** is the version cited in the paper. [`MANIFEST.sha256`](MANIFEST.sha256) lists the SHA-256 hash of every file of the release.
+
 ![Lean 4](https://img.shields.io/badge/Lean_4-specified_parts_formalised-2a78d6)
 ![exact arithmetic](https://img.shields.io/badge/counterexamples-exact_rational_arithmetic-1baf7a)
 ![status](https://img.shields.io/badge/status-revised_draft,_not_yet_peer_reviewed-eb6834)
@@ -102,7 +104,7 @@ Specified components of the results are formalised in Lean, under stated hypothe
 - **Not formalised:** positive definiteness (Lemma A.1 and the two counterexample kernels), the strict-positivity statements, and the two-sided bounds in Corollary 2.4.
 - **How existence is handled:** the formal statements express invertibility as injectivity and speak about every solution of the linear system; they do not construct an inverse. That a solution exists is finite-dimensional linear algebra, used in the paper and not part of the formal development.
 
-The formal development has 1,788 lines, no `sorry`, and every theorem depends only on Lean's three standard axioms. The complete log of a build from a clean project state, with the versions of Lean and Mathlib and the axioms reported for each theorem, is in [`lean/BUILD_LOG.txt`](lean/BUILD_LOG.txt); the log contains style and linter warnings and no errors. The build was run by the first author with Claude Code; it has not been re-run independently by a second party. A formal proof certifies the formal statement; that the formal definitions match the paper has to be checked by reading them, and `lean/README.md` lists them.
+The formal development has 1,788 lines, no `sorry`, and every theorem depends only on Lean's three standard axioms. The complete log of a build from a clean project state, with the versions of Lean and Mathlib and the axioms reported for each theorem, is in [`lean/BUILD_LOG.txt`](lean/BUILD_LOG.txt); the log contains style and linter warnings and no errors. The log also lists the SHA-256 hash of every Lean source file that the build checked, and these agree with `MANIFEST.sha256`, so the log is tied to the sources of this release. The build was run by the first author with Claude Code; it has not been re-run independently by a second party. A formal proof certifies the formal statement; that the formal definitions match the paper has to be checked by reading them, and `lean/README.md` lists them.
 
 ## What this does not show
 
@@ -125,6 +127,9 @@ code/                  verify.py          exact checks: the theorems on finitely
                        make_figures.py    Figures 1 to 3 of the paper, and their PNG copies in figures/
                        make_animations.py the animations in this README
                        requirements.txt, EXPECTED_OUTPUT.txt   versions used and recorded output
+LICENSE                MIT licence
+CITATION.cff           how to cite, with the release version
+MANIFEST.sha256        SHA-256 hash of every file of the release
 lean/                  Lean 4 project, with a table from each result to its formal statement
 figures/               images and animations used in this README
 ```
@@ -140,6 +145,12 @@ python code/symbolic_checks.py
 
 The recorded output of all scripts is in [`code/EXPECTED_OUTPUT.txt`](code/EXPECTED_OUTPUT.txt). It was produced with Python 3.13.3, NumPy 2.2.6, Matplotlib 3.10.3 and SymPy 1.14.0 ([`code/requirements.txt`](code/requirements.txt)).
 
+**Numerical diagnostics** (NumPy; about five minutes). The script solves again every linear system behind Table 3 and Figure 2(a) of the paper and prints the largest backward residual and condition number for each set of systems. These are diagnostics of double-precision computations, not proofs:
+
+```bash
+cd code && python numerical_reliability.py
+```
+
 **Figures and animations** (NumPy, Matplotlib, and Pillow for the GIFs; the figure script rewrites the images shown above and also writes the PDF versions used in the paper to a folder `paper/`, which is not tracked here):
 
 ```bash
@@ -154,9 +165,19 @@ lake exe cache get
 lake build
 ```
 
-`bash clean_build.sh` does the same from a clean project state and writes the complete log to `BUILD_LOG.txt`. Do not run `lake clean`: it also deletes Mathlib's prebuilt files, and the next build then recompiles Mathlib from source.
+`bash clean_build.sh` does the same from a clean project state and writes the complete log, with the hash of every source file, to `BUILD_LOG.txt`. Do not run `lake clean`: it also deletes Mathlib's prebuilt files, and the next build then recompiles Mathlib from source.
 
 A successful build prints, for each theorem, that it depends only on `[propext, Classical.choice, Quot.sound]`.
+
+## Checking a download
+
+In an unpacked copy of the release archive:
+
+```bash
+sha256sum -c MANIFEST.sha256
+```
+
+The hashes are those of the files as stored in the repository, with LF line endings. A Git checkout on Windows that converts line endings will not match; the file `.gitattributes` of this repository prevents that conversion.
 
 ## Licence
 

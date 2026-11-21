@@ -409,20 +409,22 @@ def inventory_example():
     return v, w, xi1, xi2, rho
 
 
-def w_by_recursion(t, G, d, gamma=F(0), phi=lambda s: F(0)):
-    """Algorithm 1 of the paper: the solution of A_0 x = 1 by the backward recursion (9).
+def algorithm1_unnormalised(t, G, d, gamma=F(0), phi=lambda s: F(0)):
+    """Steps 1 to 3 of Algorithm 1 of the paper: the UNNORMALISED solution x of A_0 x = 1, by the
+    backward recursion (9). The return value is x, not w.
 
     alpha_N = 1 and, for i = N-1, ..., 0,
         d * alpha_i = (d - G(h_i) + gamma*Delta_i) * alpha_{i+1}
                       + sum_{j >= i+2} (G(t_j - t_{i+1}) - G(t_j - t_i) + gamma*Delta_i) * alpha_j ;
-    then x_N = 1 / (d + gamma*phi(t_N) + gamma * sum_{j<N} phi(t_j) alpha_j) and x_i = alpha_i x_N.
-    This takes O(N^2) arithmetic operations; no matrix is formed or factorised.
+    then B = d + gamma*phi(t_N) + gamma * sum_{j<N} phi(t_j) alpha_j, x_N = 1/B and x_i = alpha_i x_N.
+    This takes O(N^2) arithmetic operations and at most N^2 evaluations of G; no matrix is formed
+    or factorised, and only the N+1 numbers alpha_i are stored.
 
-    The function returns the UNNORMALISED solution x (steps 1 to 3 of Algorithm 1). It needs the
-    divisor of step 3 to be nonzero and raises ZeroDivisionError otherwise. The vector w of step 4
-    is x / sum(x), which needs in addition sum(x) != 0; normalised() raises ZeroDivisionError if
-    the sum vanishes. Under condition (4) both hold: all alpha_i >= 0 and alpha_N = 1, so the
-    divisor is at least d > 0 and sum(x) > 0. See normalisation_guard_example().
+    Requirements: d != 0 (true in the model, where d = G(0)/2 + 2 theta > 0) and the scalar
+    divisor B != 0; ZeroDivisionError is raised otherwise. Nothing is assumed about the
+    normalising sum Z = sum(x): it can be zero although B is not, see
+    normalisation_guard_example(). Under condition (4) all alpha_i >= 0 and alpha_N = 1, so that
+    B >= d > 0 and Z > 0.
     """
     N = len(t) - 1
     alpha = [F(0)] * (N + 1)
@@ -433,8 +435,31 @@ def w_by_recursion(t, G, d, gamma=F(0), phi=lambda s: F(0)):
         for j in range(i + 2, N + 1):
             acc += (G(t[j] - t[i + 1]) - G(t[j] - t[i]) + gamma * delta) * alpha[j]
         alpha[i] = acc / d
-    xN = 1 / (d + gamma * phi(t[N]) + gamma * sum(phi(t[j]) * alpha[j] for j in range(N)))
-    return [a * xN for a in alpha]
+    B = d + gamma * phi(t[N]) + gamma * sum(phi(t[j]) * alpha[j] for j in range(N))
+    return [a / B for a in alpha]
+
+
+def algorithm1_w(t, G, d, gamma=F(0), phi=lambda s: F(0)):
+    """Algorithm 1 complete: the normalised vector w = x / Z, with its inputs and both divisions
+    checked. Raises ValueError with a message that says which requirement fails:
+      * the grid must have at least two dates and be strictly increasing;
+      * d must be nonzero;
+      * the scalar divisor B of step 3 must be nonzero (otherwise x does not exist this way);
+      * the normalising sum Z of step 4 must be nonzero (otherwise x exists but w does not).
+    No sign is checked: outside condition (4) the returned w can have negative components.
+    """
+    if len(t) < 2 or any(t[i + 1] <= t[i] for i in range(len(t) - 1)):
+        raise ValueError("the grid needs at least two strictly increasing dates")
+    if d == 0:
+        raise ValueError("d = G(0)/2 + 2 theta must be nonzero")
+    try:
+        x = algorithm1_unnormalised(t, G, d, gamma, phi)
+    except ZeroDivisionError:
+        raise ValueError("the scalar divisor B of step 3 is zero") from None
+    Z = sum(x)
+    if Z == 0:
+        raise ValueError("the normalising sum Z of step 4 is zero: w is not defined")
+    return [xi / Z for xi in x]
 
 
 def check_recursion_algorithm(trials, rng):
@@ -447,31 +472,32 @@ def check_recursion_algorithm(trials, rng):
         phi = lambda s, t=t, vals=vals: vals[t.index(s)]
         gam, d = F(rng.randint(0, 4), 3), F(rng.randint(3, 12), 5)
         G = rng.choice([cauchy, power_law(1), power_law(2)])
-        assert w_by_recursion(t, G, d, gam, phi) == solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t))
+        assert algorithm1_unnormalised(t, G, d, gam, phi) == solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t))
     return trials
 
 
 def normalisation_guard_example():
     """After Algorithm 1 in the paper: two trading dates, G = 1 identically, gamma = theta = 0.
-    Condition (4) fails (G(h_0) = 1 > d = 1/2). The divisor of step 3 is 1/2, so the unnormalised
-    system is solved: x = (-2, 2). The components sum to zero, so step 4 is impossible and w is
-    not defined."""
+    Condition (4) fails (G(h_0) = 1 > d = 1/2). The scalar divisor B of step 3 is 1/2, so the
+    unnormalised system is solved: x = (-2, 2). The normalising sum Z is zero, so step 4 is
+    impossible and w is not defined; algorithm1_w() says so."""
     t, d = [F(0), F(1)], F(1, 2)
     one = lambda s: F(1)
     A = build_M(t, one, F(0), d)
     assert A == [[F(1, 2), F(1)], [F(0), F(1, 2)]]
-    x = w_by_recursion(t, one, d)
+    x = algorithm1_unnormalised(t, one, d)
     assert x == solve(A, [1, 1]) == [F(-2), F(2)] and sum(x) == 0
     try:
-        normalised(x)
-    except ZeroDivisionError:
+        algorithm1_w(t, one, d)
+    except ValueError as e:
+        assert "normalising sum" in str(e)
         return x
     raise AssertionError("normalising a vector with zero sum must fail")
 
 
 def check_algorithm_normalisation(trials, rng):
-    """Under condition (4) the two divisors of Algorithm 1 are positive: every alpha_i >= 0, so the
-    divisor of step 3 is at least d > 0, the solution is nonnegative and its sum is positive."""
+    """Under condition (4) the scalar divisor B and the normalising sum Z of Algorithm 1 are
+    positive: every alpha_i >= 0, so B >= d > 0, the solution is nonnegative and Z > 0."""
     smallest, done = None, 0
     while done < trials:
         t = _random_grid(rng, rng.randint(1, 7))
@@ -483,10 +509,10 @@ def check_algorithm_normalisation(trials, rng):
         G = rng.choice([cauchy, power_law(1), power_law(2)])
         if any(G(t[i + 1] - t[i]) > d + gam * (vals[i + 1] - vals[i]) for i in range(len(t) - 1)):
             continue
-        x = w_by_recursion(t, G, d, gam, phi)
+        x = algorithm1_unnormalised(t, G, d, gam, phi)
         divisor = d + gam * vals[-1] + gam * sum(vals[j] * x[j] / x[-1] for j in range(len(t) - 1))
         assert divisor >= d > 0 and min(x) >= 0 and sum(x) > 0
-        assert normalised(x) == normalised(solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t)))
+        assert algorithm1_w(t, G, d, gam, phi) == normalised(solve(build_M(t, G, F(0), d, gam, phi), [1] * len(t)))
         smallest = sum(x) if smallest is None else min(smallest, sum(x))
         done += 1
     return done, smallest
@@ -559,7 +585,7 @@ def main():
     print("[Alg 1] two dates, G = 1, gamma = theta = 0: x =", [str(a) for a in normalisation_guard_example()],
           "has zero sum, so w is undefined (condition (4) fails)")
     done, smallest = check_algorithm_normalisation(60 if quick else 300, random.Random(20261118))  # own stream: earlier results unchanged
-    print(f"[Alg 1] under condition (4): both divisors positive in {done} instances, smallest sum of x = {smallest}")
+    print(f"[Alg 1] under condition (4): scalar divisor B and normalising sum Z positive in {done} instances, smallest Z = {smallest}")
     print("[Sec 2.6] theta_w(N, gamma) for gamma = 0 and 1:", [(r[0], str(r[1]), str(r[2])) for r in risk_aversion_table()])
     last, step, signs = nonbinding_grid_example()
     print(f"[Sec 2.6] grid {{0, 1/10, 1}}: last-step formula {last}, bound from (4) {step}; "

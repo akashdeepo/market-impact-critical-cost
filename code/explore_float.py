@@ -29,13 +29,19 @@ def solve(A, b):
     return x
 
 
-def v_vector(t, G, theta):
-    """Two-player v: upper triangle G, lower triangle 2G, diagonal 3G(0)/2 + 2 theta."""
+def v_system(t, G, theta):
+    """Matrix of the two-player v-system: upper triangle G, lower triangle 2G, diagonal
+    3G(0)/2 + 2 theta. (Also used by numerical_reliability.py, which audits these systems.)"""
     n = len(t)
     D = 1.5 * G(0.0) + 2 * theta
-    M = [[G(t[j] - t[i]) if i < j else D if i == j else 2 * G(t[i] - t[j]) for j in range(n)]
-         for i in range(n)]
-    x = solve(M, [1.0] * n)
+    return [[G(t[j] - t[i]) if i < j else D if i == j else 2 * G(t[i] - t[j]) for j in range(n)]
+            for i in range(n)]
+
+
+def v_vector(t, G, theta):
+    """Two-player v, normalised to sum one."""
+    n = len(t)
+    x = solve(v_system(t, G, theta), [1.0] * n)
     s = sum(x)
     return [a / s for a in x]
 

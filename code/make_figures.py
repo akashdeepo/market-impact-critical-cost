@@ -20,6 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from fractions import Fraction as F
 from verify import equilibrium_vector, power_law
+from numerical_reliability import critical_ratio   # the scan of theta, shared with the audit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "paper")
@@ -66,40 +67,6 @@ def figure_equilibrium():
     fig.savefig(os.path.join(OUT, "fig_equilibrium.pdf"))
     fig.savefig(os.path.join(PNG, "equilibrium.png"), dpi=130)
     plt.close(fig)
-
-
-def equilibrium_float(N, T, c, D):
-    t = np.linspace(0, T, N + 1)
-    d = np.abs(t[:, None] - t[None, :])
-    Gm = 1 / (1 + d)
-    A = np.where(t[None, :] > t[:, None], Gm, c * Gm)   # above diagonal G, below c*G
-    np.fill_diagonal(A, D)
-    x = np.linalg.solve(A, np.ones(N + 1))
-    return x / x.sum()
-
-
-TOL = 1e-12          # a component counts as negative if it is below -TOL (double precision)
-
-
-def critical_ratio(N, c, base, T=1.0, points=2041, r_max=1.02):
-    """Largest theta/theta* in [0, r_max] at which some component is below -TOL.
-
-    The whole interval is scanned on a uniform grid, so that the result does not rely on the
-    set of such theta being an interval; the number of sign changes found in the scan is
-    returned as well. The last crossing is then refined by bisection inside its bracket.
-    """
-    neg = lambda r: equilibrium_float(N, T, c, base + 2 * r * 0.25).min() < -TOL
-    rs = np.linspace(0.0, r_max, points)
-    flags = np.array([neg(r) for r in rs])
-    switches = int(np.abs(np.diff(flags.astype(int))).sum())
-    if not flags.any():
-        return 0.0, switches
-    k = int(np.nonzero(flags)[0][-1])
-    lo, hi = rs[k], rs[min(k + 1, points - 1)]
-    for _ in range(50):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if neg(mid) else (lo, mid)
-    return lo, switches
 
 
 def figure_threshold():

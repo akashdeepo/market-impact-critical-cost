@@ -1,6 +1,6 @@
 Clean build of the Lean project ProjAlphaLean
-Started:  2026-11-16 04:59:58 UTC
-Host OS:  MINGW64_NT-10.0-26200 3.6.4-b9f03e96.x86_64
+Started:  2026-11-21 13:41:22 UTC
+Host OS:  MINGW64_NT-10.0-26300 3.6.4-b9f03e96.x86_64
 
 $ lean --version
 Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
@@ -35,19 +35,35 @@ import ProjAlphaLean.LuoSchied
 $ grep -n -w -E 'sorry|admit|axiom|unsafe|native_decide' ProjAlphaLean/*.lean   (no output = none)
 (end of source scan)
 
+$ sha256 of every source file and of the files that pin the toolchain and the dependencies
+  (computed after normalising line endings to LF, which is how the files are stored in the
+   repository; to recompute for one file:  tr -d "\r" < FILE | sha256sum)
+11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3  lean-toolchain
+87b3928a68568d66c325f04c4029af739b84ec5ce6d2414ca05f4a7175a2c236  lakefile.toml
+3dde1ce57bac71ab006c8eb9e1f6f5fecd160b59e646806e851bc2a87a91f543  lake-manifest.json
+01956b4a4a232cf65aa638d39b9125f1ad1089e403c874969ce6af0459e5dd14  ProjAlphaLean.lean
+4ebd22f349775a9f841ebf6090fa6867dab10d7f5e81f269b237c290da91151d  ProjAlphaLean/Counterexamples.lean
+437df8b73fcd1074970bb88d2049f9498feb10fc569a12845e7624d9284a5df8  ProjAlphaLean/ExactThreshold.lean
+d885f9b9de2c06178a37c2dd35445c920b28cf965e8a881e6d1c5c11de6a02be  ProjAlphaLean/InventoryTheta.lean
+3612b71cedc9e1e77690760cbfbdccbf57172e7d8dfe8c9d4cc81149a054554e  ProjAlphaLean/LemmaK.lean
+0ca2c0a2b47d2bdfaf4f717a3b8f85a18f7748c629069f90f79f489dfdd0bcd2  ProjAlphaLean/LemmaPhi.lean
+fc571adc46bff589ef3313fdcae7979ad8f197899bfc7053619b9349d45e7ad4  ProjAlphaLean/LemmaZ.lean
+1665ce7a24a922298e930af4302fc91d793317d73b63f268c9259362c4a0f4a1  ProjAlphaLean/LuoSchied.lean
+c1995674c6c4c4721fce9e1de027ff500a81a92583aa92532e675b2eae9b86a4  ProjAlphaLean/MainTheorem.lean
+390d61941f6e712aa3ab3d8abc7314a84f6e0af7e725185f3bd5dd4a93c68b5f  ProjAlphaLean/SchiedZhang.lean
+2dc4ff1dd78b954d5884b828ea959271366005d1c286229af9aa03e4934f50ed  ProjAlphaLean/Theorem22.lean
+56415486afea0fb99d2a6ed4ca327abd8f1068c7e04b7768ca6eef3edabc3fcb  ProjAlphaLean/Theorem25.lean
+(these hashes identify the sources that this build checked)
+
 $ rm -rf .lake/build   (removes all build output of this project, so every module is recompiled)
 $ lake exe cache get   (Mathlib prebuilt files for the pinned commit)
-✔ [58/60] Built Cache.Upload:c.o (1.8s)
-✔ [59/60] Built Cache.Main:c.o (1.3s)
-✔ [60/60] Built cache:exe (5.4s)
 Current branch: HEAD
 Using cache from origin: (some leanprover-community/mathlib4)
 No files to download
-Decompressed 8537 already-cached file(s)
-Completed successfully in 236086 ms!
+Already decompressed 9081 file(s)
 
 $ lake build
-⚠ [18178/18202] Built ProjAlphaLean.LemmaK (31s)
+⚠ [18178/18202] Built ProjAlphaLean.LemmaK (527s)
 warning: ProjAlphaLean\LemmaK.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/LemmaK.lean:1:1: * `-/`:
 Copyright too short!
@@ -57,7 +73,7 @@ Note: This linter can be disabled with `set_option linter.style.header false`
 info: ProjAlphaLean/LemmaK.lean:218:0: 'ProjAlpha.Problem01.lemmaK' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18179/18202] Ran ProjAlphaLean.LemmaK:irArts
 warning: ProjAlphaLean\LemmaK.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18180/18202] Built ProjAlphaLean.LemmaZ (32s)
+⚠ [18180/18202] Built ProjAlphaLean.LemmaZ (532s)
 warning: ProjAlphaLean\LemmaZ.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/LemmaZ.lean:1:1: * `-/`:
 Copyright too short!
@@ -67,7 +83,7 @@ Note: This linter can be disabled with `set_option linter.style.header false`
 info: ProjAlphaLean/LemmaZ.lean:156:0: 'ProjAlpha.Problem01.lemmaZ' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18181/18202] Ran ProjAlphaLean.LemmaZ:irArts
 warning: ProjAlphaLean\LemmaZ.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18182/18202] Built ProjAlphaLean.Counterexamples (37s)
+⚠ [18182/18202] Built ProjAlphaLean.Counterexamples (533s)
 warning: ProjAlphaLean\Counterexamples.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/Counterexamples.lean:1:1: * `-/`:
 Copyright too short!
@@ -80,7 +96,7 @@ info: ProjAlphaLean/Counterexamples.lean:203:0: 'ProjAlpha.Problem01.rebound_val
 info: ProjAlphaLean/Counterexamples.lean:204:0: 'ProjAlpha.Problem01.inventory_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18183/18202] Ran ProjAlphaLean.Counterexamples:irArts
 warning: ProjAlphaLean\Counterexamples.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18184/18202] Built ProjAlphaLean.LemmaPhi (24s)
+⚠ [18184/18202] Built ProjAlphaLean.LemmaPhi (25s)
 warning: ProjAlphaLean\LemmaPhi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/LemmaPhi.lean:1:1: * `-/`:
 Copyright too short!
@@ -486,7 +502,7 @@ info: ProjAlphaLean/InventoryTheta.lean:107:0: 'ProjAlpha.Problem01.inventory_ex
 info: ProjAlphaLean/InventoryTheta.lean:108:0: 'ProjAlpha.Problem01.inventory_buyback_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18187/18202] Ran ProjAlphaLean.InventoryTheta:irArts
 warning: ProjAlphaLean\InventoryTheta.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18188/18202] Built ProjAlphaLean.MainTheorem (26s)
+⚠ [18188/18202] Built ProjAlphaLean.MainTheorem (25s)
 warning: ProjAlphaLean\MainTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/MainTheorem.lean:1:1: * `-/`:
 Copyright too short!
@@ -496,7 +512,7 @@ Note: This linter can be disabled with `set_option linter.style.header false`
 info: ProjAlphaLean/MainTheorem.lean:235:0: 'ProjAlpha.Problem01.theorem21' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18189/18202] Ran ProjAlphaLean.MainTheorem:irArts
 warning: ProjAlphaLean\MainTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18190/18202] Built ProjAlphaLean.Theorem25 (27s)
+⚠ [18190/18202] Built ProjAlphaLean.Theorem25 (28s)
 warning: ProjAlphaLean\Theorem25.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/Theorem25.lean:1:1: * `-/`:
 Copyright too short!
@@ -525,7 +541,7 @@ info: ProjAlphaLean/Theorem22.lean:230:0: 'ProjAlpha.Problem01.theorem22a' depen
 info: ProjAlphaLean/Theorem22.lean:231:0: 'ProjAlpha.Problem01.theorem22b' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18193/18202] Ran ProjAlphaLean.Theorem22:irArts
 warning: ProjAlphaLean\Theorem22.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18194/18202] Built ProjAlphaLean.ExactThreshold (25s)
+⚠ [18194/18202] Built ProjAlphaLean.ExactThreshold (27s)
 warning: ProjAlphaLean\ExactThreshold.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/ExactThreshold.lean:1:1: * `-/`:
 Copyright too short!
@@ -535,7 +551,7 @@ Note: This linter can be disabled with `set_option linter.style.header false`
 info: ProjAlphaLean/ExactThreshold.lean:59:0: 'ProjAlpha.Problem01.exact_threshold_w' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18195/18202] Ran ProjAlphaLean.ExactThreshold:irArts
 warning: ProjAlphaLean\ExactThreshold.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18196/18202] Built ProjAlphaLean.SchiedZhang (26s)
+⚠ [18196/18202] Built ProjAlphaLean.SchiedZhang (28s)
 warning: ProjAlphaLean\SchiedZhang.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/SchiedZhang.lean:1:1: * `-/`:
 Copyright too short!
@@ -548,7 +564,7 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 info: ProjAlphaLean/SchiedZhang.lean:106:0: 'ProjAlpha.Problem01.schied_zhang' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18197/18202] Ran ProjAlphaLean.SchiedZhang:irArts
 warning: ProjAlphaLean\SchiedZhang.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18198/18202] Built ProjAlphaLean.LuoSchied (27s)
+⚠ [18198/18202] Built ProjAlphaLean.LuoSchied (28s)
 warning: ProjAlphaLean\LuoSchied.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: ProjAlphaLean/LuoSchied.lean:1:1: * `-/`:
 Copyright too short!
@@ -559,8 +575,8 @@ info: ProjAlphaLean/LuoSchied.lean:181:0: 'ProjAlpha.Problem01.luo_schied_v' dep
 info: ProjAlphaLean/LuoSchied.lean:182:0: 'ProjAlpha.Problem01.luo_schied_w' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18199/18202] Ran ProjAlphaLean.LuoSchied:irArts
 warning: ProjAlphaLean\LuoSchied.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [18200/18202] Built ProjAlphaLean (22s)
+✔ [18200/18202] Built ProjAlphaLean (23s)
 Build completed successfully (18202 jobs).
 
 exit code of lake build: 0
-Finished: 2026-11-16 05:08:19 UTC
+Finished: 2026-11-21 14:04:01 UTC
